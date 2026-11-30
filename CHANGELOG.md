@@ -2,14 +2,7 @@
 
 All notable changes to `javaabu/mediapicker` are documented in this file.
 
-## Unreleased
-
-### Fixed
-
-- The Blade library pages load the stylesheet. It's now its own manifest asset, `mediapicker::styles`, which every library page requires and the picker, cropper and blocks scripts depend on, so it loads once. Before, it only came in with one of those scripts, so the library grid showed as a plain list
-- The list view's rows no longer get an extra checkbox cell from `<x-forms::table.row>`, which pushed every column one place to the right of its heading
-
-## 1.0.0 - unreleased
+## 1.0.0-alpha.1 - 2026-11-30
 
 The first release. Compared with the unreleased version on `main` (see `docs/upgrading.md`):
 
@@ -25,3 +18,8 @@ The first release. Compared with the unreleased version on `main` (see `docs/upg
 - Optional javaabu/translatable support for names, descriptions, alt text and captions
 - Dhivehi translations and RTL layouts
 - Docs, `llms.txt`, and a Laravel Boost guideline (in a verbatim block, tested with Boost's own renderer) and skill
+
+### Fixed
+
+- The Blade library pages load the stylesheet. It's now its own manifest asset, `mediapicker::styles`, which every library page requires and the picker, cropper and blocks scripts depend on, so it loads once. Before, it only came in with one of those scripts, so the library grid showed as a plain list
+- The list view's rows no longer get an extra checkbox cell from `<x-forms::table.row>`, which pushed every column one place to the right of its heading
