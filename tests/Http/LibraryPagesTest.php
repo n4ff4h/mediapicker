@@ -2,7 +2,10 @@
 
 namespace Javaabu\Mediapicker\Tests\Http;
 
+use DOMDocument;
+use DOMXPath;
 use Inertia\Testing\AssertableInertia;
+use Javaabu\Manifest\Facades\Manifest;
 use Javaabu\Mediapicker\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -168,5 +171,65 @@ class LibraryPagesTest extends TestCase
         $this->actingAs($user)
             ->get('/media/create')
             ->assertInertia(fn (AssertableInertia $page) => $page->component('mediapicker::Media/Create'));
+    }
+
+    #[Test]
+    public function it_loads_the_stylesheet_on_every_library_page(): void
+    {
+        $user = $this->userWith(['view_media', 'edit_media', 'delete_media']);
+        $media = $this->libraryMedia($user, name: 'ބީޗް', custom_properties: ['width' => 340, 'height' => 280]);
+
+        $urls = ['/media', '/media?view=list', '/media/create', "/media/{$media->id}", "/media/{$media->id}/edit"];
+
+        foreach ($urls as $url) {
+            Manifest::fake();
+
+            $html = $this->actingAs($user)->get($url)->assertOk()->getContent();
+
+            Manifest::assertAssetRequired('mediapicker::styles');
+            $this->assertSame(1, substr_count($html, 'data-manifest-asset="mediapicker::styles"'), $url);
+        }
+    }
+
+    #[Test]
+    public function it_loads_the_stylesheet_once_and_before_the_cropper(): void
+    {
+        Manifest::fake();
+
+        $user = $this->userWith(['view_media', 'edit_media']);
+        $media = $this->libraryMedia($user, custom_properties: ['width' => 340, 'height' => 280]);
+
+        $html = $this->actingAs($user)->get("/media/{$media->id}/edit")->assertOk()->getContent();
+
+        Manifest::assertAssetRequired('mediapicker::cropper');
+        $this->assertSame(1, substr_count($html, 'data-manifest-asset="mediapicker::styles"'));
+        $this->assertLessThan(
+            strpos($html, 'data-manifest-asset="mediapicker::cropper"'),
+            strpos($html, 'data-manifest-asset="mediapicker::styles"'),
+        );
+    }
+
+    #[Test]
+    public function it_gives_every_list_row_as_many_cells_as_the_header(): void
+    {
+        $user = $this->userWith(['view_media', 'delete_media']);
+        $this->libraryMedia($user, 'test.pdf', 'Annual report');
+        $this->libraryMedia($user, name: 'ބީޗް');
+
+        $html = $this->actingAs($user)->get('/media?view=list')->assertOk()->getContent();
+
+        $document = new DOMDocument;
+        @$document->loadHTML('<?xml encoding="utf-8"?>' . $html);
+        $xpath = new DOMXPath($document);
+
+        $headings = $xpath->query('//table/thead/tr/th')->length;
+        $rows = $xpath->query('//table/tbody/tr');
+
+        $this->assertSame(5, $headings);
+        $this->assertSame(2, $rows->length);
+
+        foreach ($rows as $row) {
+            $this->assertSame($headings, $xpath->query('./td|./th', $row)->length);
+        }
     }
 }

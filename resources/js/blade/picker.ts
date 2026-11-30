@@ -1,10 +1,9 @@
 /**
  * The Blade entry for `<x-mediapicker::picker>` and the library pages: mounts every
  * `[data-mediapicker-field]`, now and when added later, and exposes the picker dialog as
- * `window.Mediapicker.open()`.
+ * `window.Mediapicker.open()`. Its stylesheet is the `mediapicker::styles` asset, which
+ * this one depends on.
  */
-import "../../css/mediapicker.css"
-
 import { openMediaPicker } from "../picker/dialog"
 import { mountPickerFields, pickerField } from "../picker/field"
 import { onReady, watch } from "./mount"

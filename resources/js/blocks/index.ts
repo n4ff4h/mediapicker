@@ -1,7 +1,8 @@
 /**
  * javaabu/block-editor blocks that pick from the media library: `image` (replacing the
  * core URL image), `gallery`, `file` and `mediaVideo`. The editor requires this script
- * through each block's `$script`; React apps import it once next to the editor.
+ * through each block's `$script`; React apps import it once next to the editor, so it imports the stylesheet too (in Blade, the
+ * `mediapicker::blocks` asset also depends on `mediapicker::styles`).
  */
 import "../../css/mediapicker.css"
 

@@ -68,6 +68,7 @@ class PickerFieldTest extends TestCase
         $this->assertStringContainsString('image/webp', $config['accept']);
         $this->assertStringNotContainsString('application/pdf', $config['accept']);
         Manifest::assertAssetRequired('mediapicker::picker');
+        Manifest::assertAssetRequired('mediapicker::styles');
     }
 
     #[Test]

@@ -12,6 +12,9 @@ class Assets
 {
     public const string PACKAGE = 'mediapicker';
 
+    /** The stylesheet: the library pages, the picker, the cropper and the blocks */
+    public const string STYLES = 'mediapicker::styles';
+
     /** The Blade picker field and the picker dialog */
     public const string PICKER = 'mediapicker::picker';
 
@@ -29,9 +32,10 @@ class Assets
             ->js('js')
             ->pages('js/Pages')
             ->dist('../dist')
-            ->script('picker', 'js/blade/picker.ts')
-            ->script('cropper', 'js/blade/cropper.ts')
-            ->script('blocks', 'js/blocks/index.ts')
+            ->style('styles', 'css/mediapicker.css')
+            ->script('picker', 'js/blade/picker.ts', depends_on: ['styles'])
+            ->script('cropper', 'js/blade/cropper.ts', depends_on: ['styles'])
+            ->script('blocks', 'js/blocks/index.ts', depends_on: ['styles'])
             // What the Blade scripts import, so Blade-only apps install just these.
             ->npm([
                 'cropperjs' => '^1.6.2',

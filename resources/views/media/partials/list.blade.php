@@ -10,7 +10,7 @@
     <x-slot:rows>
     @foreach($media_items as $media)
         @php($can_update = auth()->user()?->can('update', $media))
-        <x-forms::table.row data-id="{{ $media->id }}">
+        <x-forms::table.row data-id="{{ $media->id }}" :no-checkbox="true">
             <x-forms::table.cell>
                 @can('delete', $media)
                     <input type="checkbox" name="media[]" value="{{ $media->id }}" aria-label="{{ __('Select') }}: {{ $media->name }}">

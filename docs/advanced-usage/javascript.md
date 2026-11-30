@@ -5,15 +5,16 @@ sidebar_position: 7
 
 The package's TypeScript ships inside the Composer package and is imported as `@javaabu/mediapicker` through javaabu/manifest (no npm install). Blade pages get the prebuilt scripts automatically.
 
-# Scripts (manifest assets)
+# Manifest assets
 
 | Asset | Entry | |
 | --- | --- | --- |
+| `mediapicker::styles` | `css/mediapicker.css` | Every style. The Blade library pages require it |
 | `mediapicker::picker` | `js/blade/picker.ts` | Mounts `[data-mediapicker-field]`; `window.Mediapicker.open()`, `.mount()`, `.field()` |
 | `mediapicker::cropper` | `js/blade/cropper.ts` | Mounts `[data-mediapicker-cropper]` |
 | `mediapicker::blocks` | `js/blocks/index.ts` | The editor blocks |
 
-Each imports `css/mediapicker.css`. Apps without Vite get them from the package's `dist`.
+The scripts depend on `mediapicker::styles`, so the stylesheet loads once, before them, on any Blade page that needs one of them. To style your own markup with the `mp-*` classes, add `@manifestRequire('mediapicker::styles')` to the view. React code gets the stylesheet by importing `@javaabu/mediapicker` or `@javaabu/mediapicker/blocks`. Apps without Vite get all of these from the package's `dist`.
 
 # Exports
 

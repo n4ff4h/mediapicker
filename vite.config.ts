@@ -7,7 +7,12 @@ import { defineConfig } from "vite"
  *
  * The React components and pages aren't prebuilt: apps build them from resources/js.
  */
-export const entries = ["resources/js/blade/picker.ts", "resources/js/blade/cropper.ts", "resources/js/blocks/index.ts"]
+export const entries = [
+  "resources/css/mediapicker.css",
+  "resources/js/blade/picker.ts",
+  "resources/js/blade/cropper.ts",
+  "resources/js/blocks/index.ts",
+]
 
 export default defineConfig({
   // Relative URLs, as javaabu/manifest serves dist/ from a sub-path.

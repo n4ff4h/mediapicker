@@ -1,6 +1,7 @@
 @extends(config('mediapicker.layout', 'layouts.app'))
 
 @section(config('mediapicker.layout_section', 'content'))
+    @manifestRequire('mediapicker::styles')
     <div class="mp-library flex flex-col gap-6" data-mediapicker>
         <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl font-semibold"><bdi>{{ $title }}</bdi></h1>
